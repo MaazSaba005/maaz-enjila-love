@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dr. Maaz ❤️ Enjila</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(to bottom,#ffe6f2,#fff);
+text-align:center;
+overflow-x:hidden;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px;
+border-radius:15px;
+box-shadow:0 0 15px pink;
+}
+
+img{
+width:250px;
+margin:10px;
+border-radius:15px;
+}
+
+button{
+padding:10px 20px;
+background:#ff4d88;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+margin:5px;
+}
+
+.heart{
+position:fixed;
+color:pink;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{top:100%;opacity:1}
+100%{top:-10%;opacity:0}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Dr. Maaz Khan ❤️ Ms. Enjila</h1>
+<h3>Together for more than 3 beautiful years</h3>
+
+<div class="card">
+<h2>Our Love Story 💕</h2>
+<p>First Meeting : HideOut Restaurant, Bhopal</p>
+<p>Maaz : Doctor in Bhopal</p>
+<p>Enjila : Engineer in Mumbai</p>
+<p>Distance never mattered because hearts stayed connected ❤️</p>
+</div>
+
+<div class="card">
+<h2>Our Beautiful Memories 📸</h2>
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+<img src="photo4.jpeg">
+<img src="photo5.jpeg">
+</div>
+
+<div class="card">
+<h2>Love Anniversary Countdown ⏳</h2>
+<p id="countdown"></p>
+</div>
+
+<div class="card">
+<h2>Fun Love Questions 🎯</h2>
+
+Where did we first meet?<br>
+<input id="q1" placeholder="one word"><br>
+
+City where Maaz lives?<br>
+<input id="q2" placeholder="one word"><br>
+
+City where Enjila lives?<br>
+<input id="q3" placeholder="one word"><br>
+
+Profession of Maaz?<br>
+<input id="q4" placeholder="one word"><br>
+
+Profession of Enjila?<br>
+<input id="q5" placeholder="one word"><br>
+
+<button onclick="check()">Submit Answers</button>
+<p id="result"></p>
+
+</div>
+
+<div class="card">
+<h2>Love Note 💌</h2>
+<p>"3 years down, forever to go. You are my favorite place, my peace, and my happiness."</p>
+</div>
+
+<script>
+
+function check(){
+let score=0;
+
+if(q1.value.toLowerCase()=="hideout") score++;
+if(q2.value.toLowerCase()=="bhopal") score++;
+if(q3.value.toLowerCase()=="mumbai") score++;
+if(q4.value.toLowerCase()=="doctor") score++;
+if(q5.value.toLowerCase()=="engineer") score++;
+
+result.innerHTML="Your Love Score ❤️ : "+score+"/5";
+}
+
+// Countdown (change date if needed)
+var countDate = new Date("Feb 14, 2027 00:00:00").getTime();
+
+setInterval(function(){
+var now = new Date().getTime();
+var gap = countDate - now;
+
+var days = Math.floor(gap/(1000*60*60*24));
+var hours = Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+
+document.getElementById("countdown").innerHTML =
+days+" days "+hours+" hours until next celebration ❤️";
+
+},1000);
+
+// Floating hearts
+setInterval(function(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.style.left=Math.random()*100+"%";
+heart.innerHTML="❤️";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+</script>
+
+</body>
+</html>
